@@ -14,7 +14,7 @@
       <?php if (has_custom_logo()) : ?>
         <?php the_custom_logo(); ?>
       <?php else : ?>
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/logo.png'); ?>" alt="VPDL Careers" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo.png'); ?>" alt="VPDL Careers" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
         <span class="brand-text" style="display:none;">VP<span>DL</span> Careers</span>
       <?php endif; ?>
     </a>
@@ -25,15 +25,13 @@
         Back to All Jobs
       </a>
     <?php else : ?>
-      <?php
-        wp_nav_menu(array(
-            'theme_location' => 'main_menu',
-            'container'      => 'nav',
-            'container_class'=> 'nav-links',
-            'menu_class'     => 'nav-list',
-            'fallback_cb'    => false,
-        ));
-      ?>
+      <nav class="nav-links">
+        <a href="<?php echo esc_url(home_url('/#jobs')); ?>">Open Roles</a>
+        <a href="<?php echo esc_url(home_url('/#culture')); ?>">Culture</a>
+        <a href="<?php echo esc_url(home_url('/#projects')); ?>">Projects</a>
+        <a href="<?php echo esc_url(home_url('/#values')); ?>">Values</a>
+        <a href="<?php echo esc_url(home_url('/#locations')); ?>">Offices</a>
+      </nav>
       <a href="<?php echo esc_url(home_url('/#jobs')); ?>" class="btn btn-primary">
         View Open Roles
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

@@ -36,48 +36,24 @@ document.addEventListener("DOMContentLoaded", () => {
     locFilter.addEventListener("change", filterJobs);
   }
 
-  // Office Tabs (Strictly no personal names)
-  const offices = {
-    london: {
-      title: "London Head Office",
-      addr: "ESL Office 256B, 182-184 High Street North, London, E6 2JA, UK",
-      focus: "Executive Desk • Planning, Architecture & Party Wall"
-    },
-    newport: {
-      title: "South Wales & Newport Hub",
-      addr: "Newport, Cardiff, Caerphilly, Monmouthshire & Swansea",
-      focus: "Statutory LPA & Building Control Coordination"
-    },
-    bristol: {
-      title: "Bristol & West of England",
-      addr: "Clifton, Bedminster, Filton, Bath & North Somerset",
-      focus: "Extensions, Lofts & HMO Reconfigurations"
-    },
-    north: {
-      title: "Northern England Hub",
-      addr: "Leeds, Manchester & Sheffield",
-      focus: "Commercial Conversions & Multi-Unit Portfolios"
-    },
-    dhaka: {
-      title: "Overseas / Dhaka Desk",
-      addr: "Dhaka, Bangladesh — Regional Coordination Desk",
-      focus: "International Coordination & Technical BIM Support"
-    }
-  };
-
+  // Office Tabs (Reads data dynamically from button data-* attributes, no hardcoded demo data)
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const o = offices[btn.dataset.office];
+
       const panel = document.getElementById("officePanel");
-      if (o && panel) {
-        panel.innerHTML = `
-          <h3>${o.title}</h3>
-          <p>${o.addr}</p>
-          <p style="margin-top: 8px; font-weight: 600; color: var(--purple);">${o.focus}</p>
-        `;
-      }
+      if (!panel) return;
+
+      const title = btn.dataset.title || btn.textContent.trim();
+      const addr = btn.dataset.addr || "";
+      const focus = btn.dataset.focus || "";
+
+      panel.innerHTML = `
+        <h3>${title}</h3>
+        ${addr ? `<p>${addr}</p>` : ""}
+        ${focus ? `<p style="margin-top: 8px; font-weight: 600; color: var(--purple);">${focus}</p>` : ""}
+      `;
     });
   });
 

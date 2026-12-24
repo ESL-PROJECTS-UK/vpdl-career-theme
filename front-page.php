@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 <?php
-$hero_bg = get_template_directory_uri() . '/assets/images/d.jpg';
+$hero_bg = get_template_directory_uri() . '/assets/img/d.jpg';
 $jobs_query = new WP_Query(array(
     'post_type'      => 'vpdl_job',
     'posts_per_page' => -1,
@@ -127,8 +127,8 @@ $depts = get_terms(array(
       </div>
     </div>
     <div class="culture-collage">
-      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/1.jpg'); ?>" alt="VPDL 3D Proposal">
-      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/2.jpg'); ?>" alt="VPDL Extension Design">
+      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/1.jpg'); ?>" alt="VPDL 3D Proposal">
+      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/2.jpg'); ?>" alt="VPDL Extension Design">
     </div>
   </div>
 </section>
